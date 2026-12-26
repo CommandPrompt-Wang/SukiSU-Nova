@@ -3,6 +3,7 @@ package com.sukisu.nova.ui.kernelFlash
 import android.net.Uri
 import android.os.Environment
 import android.widget.Toast
+import com.sukisu.nova.ui.util.saveLogToDownload
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -138,11 +139,7 @@ fun KernelFlashScreen(
                     runCatching {
                         val format = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault())
                         val date = format.format(Date())
-                        val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                        dir.mkdirs()
-                        val file = File(dir, "SukiSU_Nova_kernel_flash_log_${date}.log")
-                        file.writeText(logContentValue)
-                        file.absolutePath
+                        saveLogToDownload("SukiSU_Nova_kernel_flash_log_${date}.log", logContentValue)
                     }
                 }
                 val message = result.fold(

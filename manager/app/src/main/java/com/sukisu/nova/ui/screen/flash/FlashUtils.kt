@@ -42,6 +42,7 @@ import com.sukisu.nova.ui.util.removeKpmKernelModule
 import com.sukisu.nova.ui.util.patchKpmBoot
 import com.sukisu.nova.ui.util.restoreBoot
 import com.sukisu.nova.ui.util.uninstallPermanently
+import com.sukisu.nova.ui.util.saveLogToDownload
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -303,11 +304,7 @@ fun saveLog(
                 runCatching {
                     val format = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault())
                     val date = format.format(Date())
-                    val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                    dir.mkdirs()
-                    val file = File(dir, "SukiSU_Nova_install_log_${date}.log")
-                    file.writeText(content)
-                    file.absolutePath
+                    saveLogToDownload("SukiSU_Nova_install_log_${date}.log", content)
                 }
             }
             result.fold(

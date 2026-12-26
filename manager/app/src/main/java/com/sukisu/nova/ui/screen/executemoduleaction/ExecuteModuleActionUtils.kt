@@ -4,6 +4,7 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
+import com.sukisu.nova.ui.util.saveLogToDownload
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
@@ -112,11 +113,7 @@ fun saveLog(
                 runCatching {
                     val format = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault())
                     val date = format.format(Date())
-                    val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                    dir.mkdirs()
-                    val file = File(dir, "${fileNamePrefix}_${date}.log")
-                    file.writeText(content)
-                    file.absolutePath
+                    saveLogToDownload("${fileNamePrefix}_${date}.log", content)
                 }
             }
             result.fold(
