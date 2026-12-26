@@ -11,6 +11,11 @@ log no longer fails with `EACCES` (and no longer crashes the manager).
 
 Notes:
 
+- The JITBreak-specific build is released at
+  <https://github.com/CommandPrompt-Wang/SukiSU-Nova/releases/tag/jitbreak-35199>.
+  The official manager (v3.0.0, 35000-6) bundles a uapi 6 `ksud` and cannot be
+  used with the JITBreak kernel module (35204-7, UAPI 7); update to this build
+  instead.
 - Build with your own signing key (pass `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`,
   `KEY_ALIAS`, `KEY_PASSWORD` as Gradle properties, see `manager/sign.example.properties`).
   The build published by JITBreak is signed with the JITBreak key
