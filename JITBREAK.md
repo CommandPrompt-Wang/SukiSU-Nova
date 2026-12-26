@@ -1,7 +1,7 @@
 # JITBreak manager branch
 
 This branch (`jitbreak`) is the manager build used by
-[JITBreak](https://github.com/CommandPrompt-Wang/JITBreak-Huawei-Nova5) for the
+[JITBreak](https://github.com/CommandPrompt-Wang/JITBreak) for the
 Huawei nova 5 (SEA-AL00, Kirin 810, kernel 4.14.116, SukiSU-Nova kernel module
 35204, UAPI 7).
 
